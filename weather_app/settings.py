@@ -11,16 +11,34 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+from dotenv import load_dotenv
+import os
+
+
+print("Environment variables loaded:")
+for key, value in os.environ.items():
+    if 'KEY' in key or 'SECRET' in key:
+        print(f"{key}: {value}")
+
+print(f"SECRET_KEY exists: {'SECRET_KEY' in os.environ}")
+print(f"OWM_API_KEY exists: {'OWM_API_KEY' in os.environ}")
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+load_dotenv(BASE_DIR / '.env')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-kssn=r^34*n*=+%+hey@avw4tfsc6k0j*ezq$03yle&=y56$3g'
+
+SECRET_KEY = os.getenv('SECRET_KEY')
+OWM_API_KEY = os.getenv('OWM_API_KEY')
+
+print(f"SECRET_KEY value: {SECRET_KEY}")
+print(f"OWM_API_KEY value: {OWM_API_KEY}")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
